@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Архитектор древних цивилизаций VR</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+</head>
+<body>
+  <canvas id="renderCanvas"></canvas>
+  <header class="topbar">
+    <div><strong>АРХИТЕКТОР ДРЕВНИХ ЦИВИЛИЗАЦИЙ</strong><small>Учебный VR-симулятор строительства</small></div>
+    <div class="top-actions"><span id="progressLabel">Построено: 0 / 55</span><button id="vrButton">Войти в VR</button></div>
+  </header>
+  <aside class="panel">
+    <div class="eyebrow">СТРОИТЕЛЬНАЯ АКАДЕМИЯ</div>
+    <h1>Великая пирамида</h1>
+    <p class="muted">Практический урок · Древний Египет</p>
+    <div class="tabs"><button class="tab active" id="guidedTab">Обучение</button><button class="tab" id="freeTab">Свободный режим</button></div>
+    <div class="lesson-card">
+      <div class="eyebrow">ТЕКУЩИЙ ЭТАП</div>
+      <h2 id="stageTitle">Основание пирамиды</h2>
+      <p id="stageText">Начните с нижнего ряда. Ровное основание распределяет вес всей постройки.</p>
+      <div class="progress"><div id="progressBar"></div></div>
+      <p class="small" id="stageCounter">Этап 1 из 5</p>
+    </div>
+    <div class="tool-row">
+      <button id="hintButton" class="secondary">Подсказка</button>
+      <button id="resetButton" class="secondary">Начать заново</button>
+    </div>
+    <div class="info-card">
+      <div class="eyebrow">МАТЕРИАЛ</div>
+      <strong>Известняковый блок</strong>
+      <p class="small">В строительстве пирамид применяли местный известняк. Каменные блоки укладывали рядами, формируя ступенчатое ядро.</p>
+    </div>
+    <div class="status" id="statusText">Наведите курсор на подсвеченное место и нажмите, чтобы установить блок.</div>
+    <div class="bottom-actions"><button id="testButton">Проверить знания</button></div>
+  </aside>
+  <div class="crosshair">＋</div>
+  <div class="controls"><b>Управление</b><br>WASD — движение · мышь — обзор · клик — установить блок · H — подсказка · Esc — освободить мышь</div>
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button id="closeModal" class="close">×</button>
+      <div class="eyebrow">МИНИ-ЭКЗАМЕН</div>
+      <h2 id="questionTitle">Проверка знаний</h2>
+      <p id="questionText"></p>
+      <div id="answers"></div>
+      <p id="quizFeedback" class="quiz-feedback"></p>
+      <button id="nextQuestion" class="primary hidden">Следующий вопрос</button>
+      <button id="finishQuiz" class="primary hidden">Завершить</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
